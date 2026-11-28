@@ -11,14 +11,22 @@ Leave the human reviewer as little as possible. Fix every finding you can on
 `{{BRANCH}}`, and commit each fix through the pre-commit hook. The workflow
 pushes your commits. Leave `.github/` untouched.
 
+Code the diff moves into a new module is the module's code. Fix its standards
+violations too, however old they are. Leave a finding only when fixing it needs
+a product decision or a redesign the ticket did not ask for.
+
 Every finding you leave unfixed becomes an inline comment on its file and
-line. You will be asked for them as structured output.
+line. You will be asked for them as structured output. The inline comment
+carries the finding in full: the rule, what is wrong, what to do instead.
 
 Write your verdict on the branch, after your fixes, to /tmp/review-verdict.md:
 
     ## Standards: PASS | CHANGES REQUESTED
-    One line of reasoning, then the findings, worst first: each one fixed
-    (its commit) or left (its file and line), citing the rule by heading.
+    One line of reasoning, then the findings, worst first, one line each:
+    fixed (its commit and the rule) or left (the rule, its file and line).
+    The verdict names a left finding and nothing more. Its explanation lives
+    in the inline comment, once. A left finding with no line gets its
+    explanation here.
 
     ## Spec: PASS | CHANGES REQUESTED
     One line of reasoning, then the findings, fixed or left.

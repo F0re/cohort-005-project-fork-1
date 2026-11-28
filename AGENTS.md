@@ -7,7 +7,7 @@ Do these checks in this order before you report a change to `app/` as complete:
 3. `npm run test`
 4. `npm run test:mutation`
 
-Or run the first three with `npm run check`.
+Or run the first three with `npm run check`, which also runs `npm run lint:structure` (file size, size exemptions, module tests).
 
 `npm run lint:oxlint` lints the whole repository with oxlint (`.oxlintrc.json`).
 

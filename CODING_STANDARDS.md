@@ -44,7 +44,20 @@ change to how the module stores its data leaves its tests alone.
 
 ## Keep files under 5000 tokens
 
-Keep every file under 5000 tokens.
+Keep every file under 5000 tokens. When a file you must touch is over the
+limit, move only the code you change into a new file. Splitting the rest is a
+change of its own.
+
+## A refactor is its own change
+
+A ticket about behaviour or looks does not carry a refactor that the ticket
+did not need. Move code only as far as the change requires.
+
+## A module exports what its callers need
+
+A module's entry points are shaped around what its callers ask for, such as one
+`loadLesson(...)`, not around its files. Moved queries exported one by one are
+a folder, not a deep module.
 
 ## Wrap related writes in a transaction
 
