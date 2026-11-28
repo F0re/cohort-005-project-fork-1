@@ -1,4 +1,4 @@
-import { footerLinks, heroActions, stats } from "./lib/landing";
+import { footerLinks, heroActions, landingStats } from "./lib/landing";
 import type {
   HeroActions,
   LandingCounts,
@@ -20,7 +20,7 @@ export function landingContent(
 ): LandingContent {
   return {
     hero: heroActions(signedIn),
-    stats: stats(counts),
+    stats: landingStats(counts),
     footerLinks: footerLinks(signedIn),
   };
 }

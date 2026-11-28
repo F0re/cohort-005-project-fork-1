@@ -26,7 +26,7 @@ export function heroActions(signedIn: boolean): HeroActions {
   };
 }
 
-export function stats({
+export function landingStats({
   totalCourses,
   totalCategories,
 }: LandingCounts): LandingStat[] {
