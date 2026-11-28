@@ -4,6 +4,7 @@ import type { Route } from "../routes/+types/courses.$slug.lessons.$lessonId";
 import { Button } from "~/components/ui/button";
 import { Card, CardContent } from "~/components/ui/card";
 import { CurriculumSidebar } from "~/components/curriculum-sidebar";
+import { LessonBreadcrumb } from "~/components/lesson-breadcrumb";
 import { countryName } from "~/lib/ppp";
 
 type LessonLoaderData = Route.ComponentProps["loaderData"];
@@ -85,36 +86,5 @@ export function LockedLesson({
         </div>
       </div>
     </div>
-  );
-}
-
-export function LessonBreadcrumb({
-  course,
-  mod,
-  lessonTitle,
-}: {
-  course: { title: string; slug: string };
-  mod: { id: number; title: string };
-  lessonTitle: string;
-}) {
-  return (
-    <nav className="mb-6 text-sm text-muted-foreground">
-      <Link to="/courses" className="hover:text-foreground">
-        Courses
-      </Link>
-      <span className="mx-2">/</span>
-      <Link to={`/courses/${course.slug}`} className="hover:text-foreground">
-        {course.title}
-      </Link>
-      <span className="mx-2">/</span>
-      <Link
-        to={`/courses/${course.slug}/${mod.id}`}
-        className="hover:text-foreground"
-      >
-        {mod.title}
-      </Link>
-      <span className="mx-2">/</span>
-      <span className="text-foreground">{lessonTitle}</span>
-    </nav>
   );
 }

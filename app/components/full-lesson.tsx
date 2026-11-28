@@ -14,7 +14,7 @@ import { Button } from "~/components/ui/button";
 import { Card, CardContent } from "~/components/ui/card";
 import { CommentThread } from "~/components/comment-thread";
 import { CurriculumSidebar } from "~/components/curriculum-sidebar";
-import { LessonBreadcrumb } from "~/components/locked-lesson";
+import { LessonBreadcrumb } from "~/components/lesson-breadcrumb";
 import { LessonNote } from "~/components/lesson-note";
 import { QuizSection } from "~/components/lesson-quiz";
 import { YouTubePlayer } from "~/components/youtube-player";
