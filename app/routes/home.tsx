@@ -168,7 +168,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
     countryTierInfo,
     countries,
   } = loaderData;
-  const content = landingContent(currentUser, {
+  const content = landingContent(currentUser !== null, {
     totalCourses,
     totalCategories,
   });

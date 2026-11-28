@@ -1,10 +1,5 @@
 import { footerLinks, heroActions, stats } from "./lib/landing";
-import type {
-  LandingCounts,
-  LandingLink,
-  LandingStat,
-  Visitor,
-} from "./lib/landing";
+import type { LandingCounts, LandingLink, LandingStat } from "./lib/landing";
 
 export type { LandingLink, LandingStat, LandingStatKey } from "./lib/landing";
 
@@ -15,12 +10,12 @@ export type LandingContent = {
 };
 
 export function landingContent(
-  visitor: Visitor,
+  signedIn: boolean,
   counts: LandingCounts
 ): LandingContent {
   return {
-    hero: heroActions(visitor),
+    hero: heroActions(signedIn),
     stats: stats(counts),
-    footerLinks: footerLinks(visitor),
+    footerLinks: footerLinks(signedIn),
   };
 }

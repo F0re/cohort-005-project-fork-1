@@ -5,7 +5,7 @@ const counts = { totalCourses: 4, totalCategories: 5 };
 
 describe("landingContent", () => {
   describe("for a visitor who is not signed in", () => {
-    const content = landingContent(null, counts);
+    const content = landingContent(false, counts);
 
     it("offers browsing first and a free account second", () => {
       expect(content.hero).toEqual({
@@ -24,7 +24,7 @@ describe("landingContent", () => {
   });
 
   describe("for a signed-in visitor", () => {
-    const content = landingContent({ role: "student" }, counts);
+    const content = landingContent(true, counts);
 
     it("points the second call to action at the dashboard", () => {
       expect(content.hero.primary).toEqual({
@@ -48,7 +48,7 @@ describe("landingContent", () => {
 
   describe("stats", () => {
     it("shows the course and category counts, then the pace", () => {
-      expect(landingContent(null, counts).stats).toEqual([
+      expect(landingContent(false, counts).stats).toEqual([
         { key: "courses", value: "4", label: "published courses" },
         { key: "categories", value: "5", label: "categories" },
         { key: "pace", value: "Self-paced", label: "Learn on your schedule" },
@@ -56,7 +56,7 @@ describe("landingContent", () => {
     });
 
     it("uses the singular for a count of one", () => {
-      const [courses, categories] = landingContent(null, {
+      const [courses, categories] = landingContent(false, {
         totalCourses: 1,
         totalCategories: 1,
       }).stats;
@@ -65,7 +65,7 @@ describe("landingContent", () => {
     });
 
     it("uses the plural for a count of zero", () => {
-      const [courses, categories] = landingContent(null, {
+      const [courses, categories] = landingContent(false, {
         totalCourses: 0,
         totalCategories: 0,
       }).stats;

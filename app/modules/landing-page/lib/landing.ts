@@ -1,5 +1,3 @@
-export type Visitor = { role: string } | null;
-
 export type LandingLink = { label: string; to: string };
 
 export type LandingStatKey = "courses" | "categories" | "pace";
@@ -12,12 +10,12 @@ function plural(count: number, one: string, many: string) {
   return count === 1 ? one : many;
 }
 
-export function heroActions(visitor: Visitor): {
+export function heroActions(signedIn: boolean): {
   primary: LandingLink;
   secondary: LandingLink;
 } {
   const primary = { label: "Browse courses", to: "/courses" };
-  if (visitor) {
+  if (signedIn) {
     return {
       primary,
       secondary: { label: "Go to dashboard", to: "/dashboard" },
@@ -48,9 +46,9 @@ export function stats({
   ];
 }
 
-export function footerLinks(visitor: Visitor): LandingLink[] {
+export function footerLinks(signedIn: boolean): LandingLink[] {
   const courses = { label: "Courses", to: "/courses" };
-  if (visitor) {
+  if (signedIn) {
     return [
       courses,
       { label: "Dashboard", to: "/dashboard" },
