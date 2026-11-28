@@ -14,11 +14,6 @@ export type LandingContent = {
   footerLinks: LandingLink[];
 };
 
-/**
- * What the landing page says to this visitor: the hero's calls to action, the
- * stats beside it, and the footer links. A signed-in visitor is pointed at the
- * dashboard instead of the sign-up form.
- */
 export function landingContent(
   visitor: Visitor,
   counts: LandingCounts
