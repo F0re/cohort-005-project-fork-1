@@ -22,7 +22,7 @@ export const reviewSchema = z
             .string()
             .min(1)
             .describe(
-              "The finding, in Markdown: the rule or spec line it breaks, and what to do instead."
+              "The whole finding, in Markdown: the rule or spec line it breaks, what is wrong, and what to do instead. The verdict does not repeat it."
             ),
         })
       )
