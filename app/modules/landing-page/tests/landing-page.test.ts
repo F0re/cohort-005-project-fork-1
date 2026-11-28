@@ -15,10 +15,10 @@ describe("landingContent", () => {
     });
 
     it("links the footer to courses, log in and sign up", () => {
-      expect(content.footerLinks.map((link) => link.to)).toEqual([
-        "/courses",
-        "/login",
-        "/signup",
+      expect(content.footerLinks).toEqual([
+        { label: "Courses", to: "/courses" },
+        { label: "Log in", to: "/login" },
+        { label: "Sign up", to: "/signup" },
       ]);
     });
   });
