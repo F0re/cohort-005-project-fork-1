@@ -58,6 +58,12 @@ describe("describeNoteDraft", () => {
     ).toMatchObject({ tooLong: true, canSave: false });
   });
 
+  it("measures the note as the server stores it, without surrounding whitespace", () => {
+    expect(
+      describeNoteDraft(`${"a".repeat(MAX_NOTE_LENGTH)}\n\n  `, null)
+    ).toMatchObject({ length: MAX_NOTE_LENGTH, tooLong: false, canSave: true });
+  });
+
   it("treats an empty box with no note as nothing to save", () => {
     expect(describeNoteDraft("", null)).toMatchObject({
       length: 0,
