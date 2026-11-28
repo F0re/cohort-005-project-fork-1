@@ -1,5 +1,7 @@
 export type LandingLink = { label: string; to: string };
 
+export type HeroActions = { primary: LandingLink; secondary: LandingLink };
+
 export type LandingStatKey = "courses" | "categories" | "pace";
 
 export type LandingStat = { key: LandingStatKey; value: string; label: string };
@@ -10,10 +12,7 @@ function plural(count: number, one: string, many: string) {
   return count === 1 ? one : many;
 }
 
-export function heroActions(signedIn: boolean): {
-  primary: LandingLink;
-  secondary: LandingLink;
-} {
+export function heroActions(signedIn: boolean): HeroActions {
   const primary = { label: "Browse courses", to: "/courses" };
   if (signedIn) {
     return {

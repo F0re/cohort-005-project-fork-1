@@ -1,10 +1,15 @@
 import { footerLinks, heroActions, stats } from "./lib/landing";
-import type { LandingCounts, LandingLink, LandingStat } from "./lib/landing";
+import type {
+  HeroActions,
+  LandingCounts,
+  LandingLink,
+  LandingStat,
+} from "./lib/landing";
 
 export type { LandingLink, LandingStat, LandingStatKey } from "./lib/landing";
 
 export type LandingContent = {
-  hero: { primary: LandingLink; secondary: LandingLink };
+  hero: HeroActions;
   stats: LandingStat[];
   footerLinks: LandingLink[];
 };
